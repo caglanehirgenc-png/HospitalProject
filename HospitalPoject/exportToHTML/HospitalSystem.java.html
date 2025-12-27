@@ -1,0 +1,77 @@
+<html>
+<head>
+<title>HospitalSystem.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+HospitalSystem.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">HashMap</span><span class="s2">;</span>
+
+
+<span class="s0">public class </span><span class="s1">HospitalSystem </span><span class="s2">{    </span><span class="s3">//this class connects all structures in one system and it manages patients,treatment request,discharge operations</span>
+    <span class="s0">private </span><span class="s1">PatientList patientList</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">TreatmentQueue normalQueue</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">TreatmentQueue priorityQueue</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">DischargeStack dischargeStack</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">HashMap</span><span class="s2">&lt;</span><span class="s1">Integer</span><span class="s2">, </span><span class="s1">Patient</span><span class="s2">&gt; </span><span class="s1">patientMap</span><span class="s2">; </span><span class="s3">//i added hashmap</span>
+    <span class="s0">public </span><span class="s1">HospitalSystem</span><span class="s2">(){   </span><span class="s3">//constructor starts patient list,treatment queue,discharge stack</span>
+        <span class="s1">patientList </span><span class="s2">= </span><span class="s0">new </span><span class="s1">PatientList</span><span class="s2">();</span>
+        <span class="s1">normalQueue </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TreatmentQueue</span><span class="s2">();</span>
+        <span class="s1">priorityQueue </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TreatmentQueue</span><span class="s2">();</span>
+        <span class="s1">dischargeStack </span><span class="s2">= </span><span class="s0">new </span><span class="s1">DischargeStack</span><span class="s2">();</span>
+        <span class="s1">patientMap </span><span class="s2">= </span><span class="s0">new </span><span class="s1">HashMap</span><span class="s2">&lt;&gt;(); </span><span class="s3">//hashmap started</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">addPatient</span><span class="s2">(</span><span class="s1">Patient p</span><span class="s2">){  </span><span class="s3">//adds patient to the system</span>
+        <span class="s1">patientList</span><span class="s2">.</span><span class="s1">addPatient</span><span class="s2">(</span><span class="s1">p</span><span class="s2">);</span>
+        <span class="s1">patientMap</span><span class="s2">.</span><span class="s1">put</span><span class="s2">(</span><span class="s1">p</span><span class="s2">.</span><span class="s1">id</span><span class="s2">, </span><span class="s1">p</span><span class="s2">); </span><span class="s3">//adding patient in hashmap</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">addTreatmentRequest</span><span class="s2">(</span><span class="s0">int </span><span class="s1">patientId</span><span class="s2">, </span><span class="s0">boolean </span><span class="s1">priority</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">patientMap</span><span class="s2">.</span><span class="s1">containsKey</span><span class="s2">(</span><span class="s1">patientId</span><span class="s2">)) {</span>
+            <span class="s1">TreatmentRequest request </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TreatmentRequest</span><span class="s2">(</span><span class="s1">patientId</span><span class="s2">, </span><span class="s1">priority</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">priority</span><span class="s2">) {</span>
+                <span class="s1">priorityQueue</span><span class="s2">.</span><span class="s1">enqueue</span><span class="s2">(</span><span class="s1">request</span><span class="s2">);</span>
+            <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                <span class="s1">normalQueue</span><span class="s2">.</span><span class="s1">enqueue</span><span class="s2">(</span><span class="s1">request</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">processTreatment</span><span class="s2">() {</span>
+        <span class="s1">TreatmentRequest request</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">priorityQueue</span><span class="s2">.</span><span class="s1">size</span><span class="s2">() &gt; </span><span class="s4">0</span><span class="s2">) {</span>
+            <span class="s1">request </span><span class="s2">= </span><span class="s1">priorityQueue</span><span class="s2">.</span><span class="s1">dequeue</span><span class="s2">();</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">request </span><span class="s2">= </span><span class="s1">normalQueue</span><span class="s2">.</span><span class="s1">dequeue</span><span class="s2">();</span>
+        <span class="s2">}</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">request </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s1">DischargeRecord record </span><span class="s2">= </span><span class="s0">new </span><span class="s1">DischargeRecord</span><span class="s2">(</span><span class="s1">request</span><span class="s2">.</span><span class="s1">getPatientId</span><span class="s2">());</span>
+            <span class="s1">dischargeStack</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span><span class="s1">record</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">printSystemStatus</span><span class="s2">(){   </span><span class="s3">//prints the current system</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;---- Patients (sorted by severity) ----&quot;</span><span class="s2">);</span>
+        <span class="s1">patientList</span><span class="s2">.</span><span class="s1">sortBySeverity</span><span class="s2">();</span>
+        <span class="s1">patientList</span><span class="s2">.</span><span class="s1">printList</span><span class="s2">();</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;---- Priority Treatment Queue ----&quot;</span><span class="s2">);</span>
+        <span class="s1">priorityQueue</span><span class="s2">.</span><span class="s1">printQueue</span><span class="s2">();</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;---- Normal Treatment Queue ----&quot;</span><span class="s2">);</span>
+        <span class="s1">normalQueue</span><span class="s2">.</span><span class="s1">printQueue</span><span class="s2">();</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;---- Discharge Stack ----&quot;</span><span class="s2">);</span>
+        <span class="s1">dischargeStack</span><span class="s2">.</span><span class="s1">printStack</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

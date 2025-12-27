@@ -1,0 +1,69 @@
+<html>
+<head>
+<title>DischargeStack.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+DischargeStack.java</font>
+</center></td></tr></table>
+<pre><span class="s0">public class </span><span class="s1">DischargeStack </span><span class="s2">{    </span><span class="s3">//this stack keeps track of discharged patients (in LIFO)</span>
+    <span class="s0">private class </span><span class="s1">DischargeNode</span><span class="s2">{  </span><span class="s3">//inner node used for stack implementation</span>
+        <span class="s1">DischargeRecord data</span><span class="s2">;</span>
+        <span class="s1">DischargeNode next</span><span class="s2">;</span>
+
+        <span class="s1">DischargeNode</span><span class="s2">(</span><span class="s1">DischargeRecord r</span><span class="s2">){   </span><span class="s3">//constructor starts the stack as empty</span>
+            <span class="s0">this</span><span class="s2">.</span><span class="s1">data </span><span class="s2">= </span><span class="s1">r</span><span class="s2">;</span>
+            <span class="s0">this</span><span class="s2">.</span><span class="s1">next </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+    <span class="s0">private </span><span class="s1">DischargeNode top</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">size</span><span class="s2">;</span>
+    <span class="s0">public </span><span class="s1">DischargeStack</span><span class="s2">(){</span>
+        <span class="s1">top </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+        <span class="s1">size </span><span class="s2">= </span><span class="s4">0</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">push</span><span class="s2">(</span><span class="s1">DischargeRecord r</span><span class="s2">){  </span><span class="s3">//push add discharge record(dr) to the top</span>
+        <span class="s1">DischargeNode newNode </span><span class="s2">= </span><span class="s0">new </span><span class="s1">DischargeNode</span><span class="s2">(</span><span class="s1">r</span><span class="s2">);</span>
+        <span class="s1">newNode</span><span class="s2">.</span><span class="s1">next </span><span class="s2">= </span><span class="s1">top</span><span class="s2">;</span>
+        <span class="s1">top </span><span class="s2">= </span><span class="s1">newNode</span><span class="s2">;</span>
+        <span class="s1">size</span><span class="s2">++;</span>
+    <span class="s2">}</span>
+    <span class="s0">public </span><span class="s1">DischargeRecord pop</span><span class="s2">(){   </span><span class="s3">//pop removes and returns the most recent dr</span>
+        <span class="s0">if</span><span class="s2">(</span><span class="s1">top </span><span class="s2">== </span><span class="s0">null</span><span class="s2">){</span>
+            <span class="s0">return null</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s1">DischargeNode temp </span><span class="s2">= </span><span class="s1">top</span><span class="s2">;</span>
+        <span class="s1">top </span><span class="s2">= </span><span class="s1">top</span><span class="s2">.</span><span class="s1">next</span><span class="s2">;</span>
+        <span class="s1">size</span><span class="s2">--;</span>
+        <span class="s0">return </span><span class="s1">temp</span><span class="s2">.</span><span class="s1">data</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s0">public </span><span class="s1">DischargeRecord peek</span><span class="s2">(){   </span><span class="s3">//peek returns the top dr</span>
+        <span class="s0">if</span><span class="s2">(</span><span class="s1">top </span><span class="s2">== </span><span class="s0">null</span><span class="s2">){</span>
+            <span class="s0">return null</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">top</span><span class="s2">.</span><span class="s1">data</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">printStack</span><span class="s2">(){   </span><span class="s3">//prints dr from top to bottom</span>
+        <span class="s1">DischargeNode current </span><span class="s2">= </span><span class="s1">top</span><span class="s2">;</span>
+        <span class="s0">while</span><span class="s2">(</span><span class="s1">current </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">){</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">current</span><span class="s2">.</span><span class="s1">data</span><span class="s2">);</span>
+            <span class="s1">current </span><span class="s2">= </span><span class="s1">current</span><span class="s2">.</span><span class="s1">next</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+    <span class="s0">public int </span><span class="s1">size</span><span class="s2">(){   </span><span class="s3">//returns current size</span>
+        <span class="s0">return </span><span class="s1">size</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
